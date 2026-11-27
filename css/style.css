@@ -47,15 +47,11 @@ button { font-family: inherit; }
 }
 .logo { font-weight: 800; font-size: 17px; letter-spacing: 0.5px; display: flex; align-items: center; gap: 8px; white-space: nowrap; }
 .logo-star {
-  width: 14px; height: 14px; display: inline-block; position: relative;
-}
-.logo-star::before, .logo-star::after {
-  content: ""; position: absolute; left: 50%; top: 50%;
+  width: 15px; height: 15px; display: inline-block;
   background: linear-gradient(120deg, var(--c1), var(--c2));
-  border-radius: 2px;
+  clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%);
+  animation: pulse 3s ease-in-out infinite;
 }
-.logo-star::before { width: 15px; height: 3.5px; transform: translate(-50%, -50%) rotate(45deg); }
-.logo-star::after { width: 15px; height: 3.5px; transform: translate(-50%, -50%) rotate(-45deg); animation: pulse 3s ease-in-out infinite; }
 .logo small { color: var(--muted); font-weight: 500; font-size: 12px; letter-spacing: 1px; }
 @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
 .nav-links { display: flex; gap: 22px; margin-left: auto; }
@@ -452,15 +448,11 @@ tbody tr.me td { color: #e6e0ff; font-weight: 600; }
 /* ============ 页脚 ============ */
 .footer { border-top: 1px solid var(--line); padding: 70px 0 50px; text-align: center; background: var(--bg-2); }
 .footer-star {
-  width: 20px; height: 20px; margin: 0 auto 16px; position: relative;
-}
-.footer-star::before, .footer-star::after {
-  content: ""; position: absolute; left: 50%; top: 50%;
+  width: 22px; height: 22px; margin: 0 auto 16px;
   background: linear-gradient(120deg, var(--c1), var(--c2));
-  border-radius: 3px;
+  clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%);
+  animation: pulse 3s infinite;
 }
-.footer-star::before { width: 22px; height: 5px; transform: translate(-50%, -50%) rotate(45deg); }
-.footer-star::after { width: 22px; height: 5px; transform: translate(-50%, -50%) rotate(-45deg); animation: pulse 3s infinite; }
 .footer-line { font-size: 16px; font-weight: 700; letter-spacing: 1px; margin-bottom: 12px; }
 .footer-sub { font-size: 13px; color: var(--muted); margin-bottom: 6px; }
 .footer-copy { font-size: 12px; color: var(--muted); opacity: 0.7; margin-top: 18px; }
@@ -487,7 +479,7 @@ tbody tr.me td { color: #e6e0ff; font-weight: 600; }
 
 /* ============ 降低动态 ============ */
 @media (prefers-reduced-motion: reduce) {
-  .arm, .face, .sun-ball, .stars i, .logo-star::after, .scroll-cue, .footer-star::after, .art-star { animation: none !important; }
+  .arm, .face, .sun-ball, .stars i, .logo-star, .scroll-cue, .footer-star, .art-star { animation: none !important; }
   html { scroll-behavior: auto; }
   .reveal { opacity: 1; transform: none; transition: none; }
 }
