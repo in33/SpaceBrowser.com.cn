@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>太空浏览器 SpaceBrowser — 把宇宙装进浏览器</title>
+<meta name="description" content="太空浏览器 SpaceBrowser：零门槛的太空探索门户与开源样例展示平台。原生 3D 太阳系、实时太空数据、可复用的开源样例，让每一份好奇心即刻启程。">
+<meta property="og:title" content="太空浏览器 SpaceBrowser">
+<meta property="og:description" content="把浩瀚宇宙，装进一个浏览器窗口。实时数据 · 沉浸视觉 · 开源样例。">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext x='16' y='24' font-size='24' text-anchor='middle' fill='%23a78bfa'%3E%E2%9C%A6%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ===== 导航 ===== -->
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a class="logo" href="#top"><span class="logo-star">✦</span>太空浏览器 <small>SpaceBrowser</small></a>
+    <nav class="nav-links" aria-label="页面导航">
+      <a href="#why">为什么</a>
+      <a href="#live">实时样例</a>
+      <a href="#gallery">样例画廊</a>
+      <a href="#compare">同行参考</a>
+      <a href="#tech">技术</a>
+      <a href="#roadmap">路线图</a>
+    </nav>
+    <a class="nav-cta" href="#live">开始探索</a>
+  </div>
+</header>
+
+<!-- ===== 首屏：3D 太阳系 ===== -->
+<section class="hero" id="top">
+  <div class="stars" id="stars" aria-hidden="true"></div>
+  <div class="nebula n1" aria-hidden="true"></div>
+  <div class="nebula n2" aria-hidden="true"></div>
+  <div class="nebula n3" aria-hidden="true"></div>
+
+  <div class="hero-scene" id="scene" aria-label="可拖拽旋转的 3D 太阳系">
+    <div class="solar" id="solar">
+      <div class="orbit-plane">
+        <div class="sun">
+          <div class="sun-face"><div class="sun-ball"></div></div>
+        </div>
+
+        <div class="ring" style="--d:190px"></div>
+        <div class="ring" style="--d:270px"></div>
+        <div class="ring" style="--d:350px"></div>
+        <div class="ring" style="--d:430px"></div>
+        <div class="ring" style="--d:550px"></div>
+        <div class="ring" style="--d:660px"></div>
+        <div class="ring" style="--d:770px"></div>
+        <div class="ring" style="--d:870px"></div>
+
+        <div class="arm" style="--r:95px;--t:9s;--delay:-2s">
+          <div class="planet"><div class="face"><div class="ball mercury" title="水星"></div></div></div>
+        </div>
+        <div class="arm" style="--r:135px;--t:14s;--delay:-7s">
+          <div class="planet"><div class="face"><div class="ball venus" title="金星"></div></div></div>
+        </div>
+        <div class="arm" style="--r:175px;--t:20s;--delay:-13s">
+          <div class="planet"><div class="face"><div class="ball earth" title="地球"></div></div></div>
+        </div>
+        <div class="arm" style="--r:215px;--t:26s;--delay:-4s">
+          <div class="planet"><div class="face"><div class="ball mars" title="火星"></div></div></div>
+        </div>
+        <div class="arm" style="--r:275px;--t:44s;--delay:-19s">
+          <div class="planet"><div class="face"><div class="ball jupiter" title="木星"></div></div></div>
+        </div>
+        <div class="arm" style="--r:330px;--t:62s;--delay:-31s">
+          <div class="planet"><div class="face"><div class="ball saturn" title="土星"></div></div></div>
+        </div>
+        <div class="arm" style="--r:385px;--t:86s;--delay:-50s">
+          <div class="planet"><div class="face"><div class="ball uranus" title="天王星"></div></div></div>
+        </div>
+        <div class="arm" style="--r:435px;--t:112s;--delay:-70s">
+          <div class="planet"><div class="face"><div class="ball neptune" title="海王星"></div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-copy" id="heroCopy">
+    <p class="eyebrow">OPEN COSMOS · 面向每个人的太空门户</p>
+    <h1>太空浏览器</h1>
+    <p class="tagline">把浩瀚宇宙，装进一个浏览器窗口。</p>
+    <p class="hero-desc">实时太空数据、沉浸 3D 视觉、开箱即用的开源样例——<br>无需安装任何软件，打开网页，宇宙就在眼前。</p>
+    <div class="hero-btns">
+      <a class="btn btn-primary" href="#live">开始探索</a>
+      <a class="btn btn-ghost" href="#gallery">浏览样例</a>
+    </div>
+  </div>
+
+  <p class="hero-hint">拖拽旋转 · 滚轮推拉视角 · 双击复位</p>
+  <a class="scroll-cue" href="#why" aria-label="向下滚动">∨</a>
+</section>
+
+<!-- ===== 数据速览 ===== -->
+<section class="strip">
+  <div class="container strip-grid">
+    <div class="stat reveal"><b data-count="5">0</b><span>个实时体验模块</span></div>
+    <div class="stat reveal"><b data-count="0">0</b><span>第三方依赖 · 纯原生实现</span></div>
+    <div class="stat reveal"><b data-count="6">0</b><span>个可复用开源样例</span></div>
+    <div class="stat reveal"><b>∞</b><span>被点亮的好奇心</span></div>
+  </div>
+</section>
+
+<!-- ===== 为什么做 ===== -->
+<section class="section" id="why">
+  <div class="container">
+    <p class="sec-eyebrow reveal">WHY · 我们想解决的问题</p>
+    <h2 class="sec-title reveal">星空很近，<em>数据</em>却很远</h2>
+    <p class="sec-sub reveal">全球航天机构慷慨地开放了大量数据，但它们散落在不同的网站里、格式各异、术语艰深。我们希望把它们请进同一个窗口，让每一次仰望都有回应。</p>
+    <div class="cards3">
+      <article class="card reveal">
+        <div class="card-badge b1">散</div>
+        <h3>数据散落各处</h3>
+        <p>轨道、云图、影像、地磁指数……分布在众多机构站点，彼此割裂。据统计，相当比例的对地观测数据从未被真正用起来。</p>
+        <p class="card-solve">→ 一个窗口，聚合多家公开数据源。</p>
+      </article>
+      <article class="card reveal">
+        <div class="card-badge b2">深</div>
+        <h3>上手门槛偏高</h3>
+        <p>专业工具面向研究者设计，坐标系统与原始格式让初学者望而却步，热情常常在第一步就停下。</p>
+        <p class="card-solve">→ 把复杂藏进界面背后，打开就能看懂。</p>
+      </article>
+      <article class="card reveal">
+        <div class="card-badge b3">远</div>
+        <h3>灵感到作品距离太远</h3>
+        <p>学习者不缺想法，缺的是可以直接参考、改写、发布的完整样例——从零搭建的过程往往漫长而孤独。</p>
+        <p class="card-solve">→ 每个模块都是开源样例，取用即创作。</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 实时样例（浏览器窗口） ===== -->
+<section class="section section-live" id="live">
+  <div class="container">
+    <p class="sec-eyebrow reveal">LIVE · 实时样例</p>
+    <h2 class="sec-title reveal">像浏览网页一样，<em>浏览太空</em></h2>
+    <p class="sec-sub reveal">下面每一个标签页都是一个真实运转的模块，也是一份可以直接复用的开源样例。联网时接入公开数据源；网络不便时自动切换演示数据，画面永不空白。</p>
+
+    <div class="browser reveal">
+      <div class="browser-bar">
+        <span class="dot d-r"></span><span class="dot d-y"></span><span class="dot d-g"></span>
+        <div class="tabs" role="tablist" aria-label="实时模块切换">
+          <button class="tab active" data-tab="earth" role="tab" aria-selected="true"><span class="tab-ico tb1">昼</span>昼夜地球</button>
+          <button class="tab" data-tab="iss" role="tab" aria-selected="false"><span class="tab-ico tb2">站</span>空间站动态</button>
+          <button class="tab" data-tab="spaceweather" role="tab" aria-selected="false"><span class="tab-ico tb3">晴</span>太空天气</button>
+          <button class="tab" data-tab="apod" role="tab" aria-selected="false"><span class="tab-ico tb4">眼</span>深空之眼</button>
+          <button class="tab" data-tab="neo" role="tab" aria-selected="false"><span class="tab-ico tb5">岩</span>近地来客</button>
+        </div>
+        <span class="addr">spacebrowser://cosmos</span>
+      </div>
+
+      <div class="browser-body">
+        <!-- 昼夜地球 -->
+        <div class="panel active" data-panel="earth" role="tabpanel">
+          <div class="panel-head">
+            <h3>昼夜地球 · 此刻的晨昏线</h3>
+            <span class="src-badge" id="earthBadge">本地计算 · 实时</span>
+          </div>
+          <p class="panel-desc">不依赖任何接口——由当前 UTC 时间实时计算太阳直射点，在浏览器里画出地球的昼与夜。右下角同步展示全球昼夜带与空间站地面轨迹。</p>
+          <div class="earth-wrap">
+            <canvas id="globeCanvas" width="300" height="300" aria-label="昼夜地球示意"></canvas>
+            <div class="earth-info">
+              <div class="info-row"><span>协调世界时 UTC</span><b id="utcTime">--:--:--</b></div>
+              <div class="info-row"><span>本地时间</span><b id="localTime">--:--:--</b></div>
+              <div class="info-row"><span>太阳直射点纬度</span><b id="sunDecl">--</b></div>
+              <div class="info-row"><span>太阳直射点经度</span><b id="sunLon">--</b></div>
+              <div class="note">晨昏线随季节摆动：夏至日北极圈内全天见光，冬至日则相反。</div>
+            </div>
+          </div>
+          <canvas id="stripCanvas" width="560" height="130" aria-label="全球昼夜带与空间站轨迹"></canvas>
+          <p class="canvas-cap">全球昼夜带（圆柱投影）· 蓝线为空间站地面轨迹</p>
+        </div>
+
+        <!-- 空间站 -->
+        <div class="panel" data-panel="iss" role="tabpanel" hidden>
+          <div class="panel-head">
+            <h3>空间站动态 · 它正在你头顶飞过</h3>
+            <span class="src-badge demo" id="issBadge">连接中…</span>
+          </div>
+          <p class="panel-desc">国际空间站约 90 分钟绕地球一圈，速度接近每秒 7.7 公里。下方数据来自公开遥测接口，每 5 秒刷新一次。</p>
+          <div class="iss-stats">
+            <div class="stat-card"><span>纬度</span><b id="issLat">--</b></div>
+            <div class="stat-card"><span>经度</span><b id="issLon">--</b></div>
+            <div class="stat-card"><span>高度 km</span><b id="issAlt">--</b></div>
+            <div class="stat-card"><span>速度 km/h</span><b id="issVel">--</b></div>
+          </div>
+          <canvas id="issCanvas" width="560" height="240" aria-label="空间站轨迹图"></canvas>
+          <p class="canvas-cap">地面轨迹（圆柱投影）· 蓝点为当前时刻位置</p>
+        </div>
+
+        <!-- 太空天气 -->
+        <div class="panel" data-panel="spaceweather" role="tabpanel" hidden>
+          <div class="panel-head">
+            <h3>太空天气 · 今晚适合看极光吗</h3>
+            <span class="src-badge demo" id="kpBadge">连接中…</span>
+          </div>
+          <p class="panel-desc">地磁 Kp 指数衡量太阳风对地球磁场的影响：数值越高，极光越可能出现在更低的纬度。数据由美国国家海洋和大气管理局公开提供。</p>
+          <div class="kp-wrap">
+            <canvas id="kpCanvas" width="300" height="200" aria-label="Kp 指数仪表盘"></canvas>
+            <div class="kp-info">
+              <div class="info-row"><span>当前 Kp 指数</span><b id="kpValue">--</b></div>
+              <div class="info-row"><span>观测时间</span><b id="kpTime">--</b></div>
+              <div class="info-row"><span>极光可见提示</span><b id="kpTip">--</b></div>
+              <div class="note">Kp ≥ 5 属于地磁活跃时段，中高纬度地区有机会目睹极光起舞。</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 深空之眼 -->
+        <div class="panel" data-panel="apod" role="tabpanel" hidden>
+          <div class="panel-head">
+            <h3>深空之眼 · 每日天文影像</h3>
+            <span class="src-badge demo" id="apodBadge">连接中…</span>
+          </div>
+          <p class="panel-desc">每一天，宇宙都值得被记录。此模块展示公开的每日天文影像，并附上简短的解读。</p>
+          <div class="apod-wrap">
+            <figure class="apod-media">
+              <img id="apodImg" alt="今日天文影像" hidden>
+              <div class="apod-art" id="apodArt"><span class="art-star s1">✦</span><span class="art-star s2">✧</span><span class="art-star s3">✦</span></div>
+            </figure>
+            <div class="apod-text">
+              <h4 id="apodTitle">正在连接公开影像源…</h4>
+              <p id="apodDate"></p>
+              <p id="apodExp">联网后将自动展示今日影像与解读。若暂时无法连接，请欣赏这片手绘星云，稍后再来看看。</p>
+              <p class="apod-copy" id="apodCredit"></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 近地来客 -->
+        <div class="panel" data-panel="neo" role="tabpanel" hidden>
+          <div class="panel-head">
+            <h3>近地来客 · 今天路过地球的小天体</h3>
+            <span class="src-badge demo" id="neoBadge">连接中…</span>
+          </div>
+          <p class="panel-desc">每天都有小天体安静地路过地球附近，绝大多数距离我们数十万个地月距离之远。看看今天有哪些访客。</p>
+          <div class="neo-list" id="neoList">
+            <div class="neo-row skeleton"><span class="neo-name"></span><span class="neo-bar"><i style="width:60%"></i></span><span class="neo-dist"></span></div>
+            <div class="neo-row skeleton"><span class="neo-name"></span><span class="neo-bar"><i style="width:40%"></i></span><span class="neo-dist"></span></div>
+            <div class="neo-row skeleton"><span class="neo-name"></span><span class="neo-bar"><i style="width:75%"></i></span><span class="neo-dist"></span></div>
+          </div>
+          <p class="note">距离以"地月距离"为单位（月球到地球的平均距离约为 38.4 万公里）。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 样例画廊 ===== -->
+<section class="section" id="gallery">
+  <div class="container">
+    <p class="sec-eyebrow reveal">GALLERY · 样例展示平台</p>
+    <h2 class="sec-title reveal">从一个样例开始，<em>长出你的作品</em></h2>
+    <p class="sec-sub reveal">每个实时模块的源码都安静地躺在这个仓库里。下面这些样例思路同样开放——取用、改编、再创作，都欢迎。</p>
+    <div class="gallery-grid">
+      <article class="gcard reveal">
+        <div class="g-badge g1">轨</div>
+        <h3>校园卫星追踪角</h3>
+        <p>用公开轨道数据，把头顶掠过的卫星画成走廊里的动态海报。</p>
+        <div class="g-meta"><span>数据 · CelesTrak TLE</span><span class="lv">难度 ★★☆</span></div>
+      </article>
+      <article class="gcard reveal">
+        <div class="g-badge g2">图</div>
+        <h3>桌面星图小站</h3>
+        <p>让个人主页每天自动换上今日天文影像，配一句温柔的解说。</p>
+        <div class="g-meta"><span>数据 · NASA APOD</span><span class="lv">难度 ★☆☆</span></div>
+      </article>
+      <article class="gcard reveal">
+        <div class="g-badge g3">光</div>
+        <h3>极光小预报员</h3>
+        <p>结合地磁指数提醒今晚抬头看天，把浪漫送到朋友手机上。</p>
+        <div class="g-meta"><span>数据 · NOAA SWPC</span><span class="lv">难度 ★★☆</span></div>
+      </article>
+      <article class="gcard reveal">
+        <div class="g-badge g4">岩</div>
+        <h3>近地天体小百科</h3>
+        <p>用幽默的文案介绍每天路过的小行星，科学传播也可以很轻盈。</p>
+        <div class="g-meta"><span>数据 · NASA NeoWs</span><span class="lv">难度 ★★☆</span></div>
+      </article>
+      <article class="gcard reveal">
+        <div class="g-badge g5">城</div>
+        <h3>城市夜光地图</h3>
+        <p>对比多年夜间灯光影像，用数据看见城市的生长与脉动。</p>
+        <div class="g-meta"><span>数据 · NASA Earthdata</span><span class="lv">难度 ★★★</span></div>
+      </article>
+      <article class="gcard reveal">
+        <div class="g-badge g6">云</div>
+        <h3>天气卫星拼图</h3>
+        <p>把静止卫星云图排成动画，在科学课上观察台风的脚步。</p>
+        <div class="g-meta"><span>数据 · NOAA GOES</span><span class="lv">难度 ★★★</span></div>
+      </article>
+    </div>
+    <p class="gallery-note reveal">样例不设边界：课堂展示、社团活动、个人主页、社区科普……只要愿意动手，它们都能长成新样子。</p>
+  </div>
+</section>
+
+<!-- ===== 同行参考 ===== -->
+<section class="section section-alt" id="compare">
+  <div class="container">
+    <p class="sec-eyebrow reveal">PEERS · 同行参考</p>
+    <h2 class="sec-title reveal">站在巨人的肩膀上</h2>
+    <p class="sec-sub reveal">全球已有许多出色的太空可视化项目。太空浏览器向它们致意，并选择了一条互补的路径：中文友好、多源聚合、样例开放。</p>
+    <div class="table-wrap reveal">
+      <table>
+        <thead>
+          <tr><th>项目</th><th>中文体验</th><th>上手难度</th><th>多源聚合</th><th>样例可复用</th><th>定位</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>NASA Eyes <small>（美国宇航局）</small></td><td>英文为主</td><td>中等</td><td>单源</td><td>闭源</td><td>任务级沉浸体验</td></tr>
+          <tr><td>Stellarium Web <small>（开源天文馆）</small></td><td>支持中文</td><td>中等</td><td>单源</td><td>开源</td><td>专业观星与星图</td></tr>
+          <tr><td>CelesTrak <small>（轨道数据门户）</small></td><td>英文为主</td><td>偏高</td><td>单源</td><td>数据开放</td><td>权威轨道数据源</td></tr>
+          <tr class="me"><td>太空浏览器 <small>SpaceBrowser</small></td><td>原生中文</td><td>零门槛</td><td>多源聚合</td><td>全部开源</td><td>入门门户 + 样例平台</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="gallery-note reveal">感谢每一个开放数据与开源项目——它们让更多人得以亲近星空。</p>
+  </div>
+</section>
+
+<!-- ===== 技术亮点 ===== -->
+<section class="section" id="tech">
+  <div class="container">
+    <p class="sec-eyebrow reveal">TECH · 技术亮点</p>
+    <h2 class="sec-title reveal">轻，是一种<em>诚意</em></h2>
+    <p class="sec-sub reveal">没有框架、没有后端、没有构建步骤——整个站点就是三个纯文本文件，可审计、可复用、可长期维护。</p>
+    <div class="cards3">
+      <article class="card reveal">
+        <div class="card-badge b1">零</div>
+        <h3>零依赖纯前端</h3>
+        <p>HTML + CSS + JavaScript 原生实现。首屏 3D 太阳系完全由 CSS 三维变换与指针事件驱动，无需 WebGL，老旧设备也能流畅运行。</p>
+      </article>
+      <article class="card reveal">
+        <div class="card-badge b2">稳</div>
+        <h3>优雅降级</h3>
+        <p>所有实时数据均设超时与降级策略：网络不畅时自动切换演示数据并如实标注，页面永不空白，课堂演示无后顾之忧。</p>
+      </article>
+      <article class="card reveal">
+        <div class="card-badge b3">开</div>
+        <h3>源码即文档</h3>
+        <p>每个模块独立成段、注释完整，读代码就像读说明书。复制一个模块，就是一次新创作的开始。</p>
+      </article>
+    </div>
+    <div class="tech-chips reveal">
+      <span>CSS 3D Transforms</span><span>Canvas 2D</span><span>Pointer Events</span><span>Fetch API</span><span>IntersectionObserver</span><span>Progressive Enhancement</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 路线图 ===== -->
+<section class="section section-alt" id="roadmap">
+  <div class="container">
+    <p class="sec-eyebrow reveal">ROADMAP · 生长计划</p>
+    <h2 class="sec-title reveal">慢慢来，<em>一起长大</em></h2>
+    <div class="roadmap">
+      <div class="r-step reveal">
+        <span class="r-tag">现在</span>
+        <h3>门户初成</h3>
+        <p>首屏 3D 太阳系、五个实时模块、六个开源样例，已经全部上线运行。</p>
+      </div>
+      <div class="r-step reveal">
+        <span class="r-tag">接下来</span>
+        <h3>更多窗口</h3>
+        <p>接入气象卫星云图与月相历，推出适合课堂的"讲解模式"，提供可嵌入的小组件。</p>
+      </div>
+      <div class="r-step reveal">
+        <span class="r-tag">未来</span>
+        <h3>样例广场</h3>
+        <p>开放的社区样例展区、多语言界面与无障碍增强，让更多创作者被看见。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 页脚 ===== -->
+<footer class="footer">
+  <div class="container footer-inner">
+    <p class="footer-star">✦</p>
+    <p class="footer-line">太空浏览器 SpaceBrowser · 由热爱星空的我们打造</p>
+    <p class="footer-sub">数据来源：NASA APOD / NeoWs · NOAA SWPC · Where the ISS at? 等公开渠道，谨致谢意</p>
+    <p class="footer-sub">源码开放，欢迎取用与再创作 · 让每一份好奇心，都找到自己的轨道</p>
+    <p class="footer-copy">© <span id="year">2026</span> SpaceBrowser · 仅供学习与科普用途</p>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>
