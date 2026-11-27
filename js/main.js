@@ -275,7 +275,7 @@
       setBadge(badge, false, null, "演示数据 · 离线模式");
       render({
         lat: 51.6 * Math.sin(demoT * 0.11),
-        lon: ((demoT * 3.1) % 720) - 360,
+        lon: (((demoT * 3.1) % 360) + 540) % 360 - 180,
         alt: 418 + Math.sin(demoT * 0.05) * 6,
         vel: 27580 + Math.sin(demoT * 0.07) * 40,
       });
@@ -347,9 +347,13 @@
     async function liveUpdate() {
       try {
         const rows = await fetchJSON("https://services.swpc.noaa.gov/products/noaa-planetary-k-index.json");
-        const last = rows[rows.length - 1];
+        let row = null;
+        for (let i = rows.length - 1; i > 0; i--) {
+          if (rows[i] && rows[i][1] !== "" && rows[i][1] != null) { row = rows[i]; break; }
+        }
+        if (!row) throw new Error("empty");
         setBadge(badge, true, "实时数据 · NOAA SWPC");
-        show(clamp(parseFloat(last[1]) || 0, 0, 9), (last[0] || "").replace("T", " ").slice(0, 16) + " UTC");
+        show(clamp(parseFloat(row[1]) || 0, 0, 9), (row[0] || "").replace("T", " ").slice(0, 16) + " UTC");
       } catch (_) { demo(); }
     }
     liveUpdate();
@@ -404,11 +408,13 @@
         const d = await fetchJSON(`https://api.nasa.gov/neo/rest/v1/feed?start_date=${day}&api_key=DEMO_KEY`);
         const arr = d.near_earth_objects && d.near_earth_objects[day];
         if (!arr || !arr.length) throw new Error("empty");
+        const seen = new Set();
         const items = arr.map((o) => ({
           name: (o.name || "").replace(/[()]/g, ""),
           dia: Math.round(((o.estimated_diameter || {}).kilometers || {}).estimated_diameter_max * 1000 || 0),
           lunar: parseFloat((((o.close_approach_data || [])[0] || {}).miss_distance || {}).lunar || "99"),
-        })).sort((a, b) => a.lunar - b.lunar).slice(0, 5);
+        })).filter((x) => !seen.has(x.name) && seen.add(x.name))
+          .sort((a, b) => a.lunar - b.lunar).slice(0, 5);
         render(items, true);
       } catch (_) {
         render([
